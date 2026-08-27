@@ -2,12 +2,18 @@ import React from 'react';
 import { CheckCircle2, ShoppingBag, ArrowRight, Quote } from 'lucide-react';
 import { CHECKOUT_URL, trackCheckoutClick } from '../constants';
 import { SMARTBOOK_IMAGES, handleImageFallback } from '../imageConstants';
-import imgTesti1 from '../assets/images/testi1.png';
-import imgTesti2 from '../assets/images/testi2.png';
-import imgTesti3 from '../assets/images/testi3.png';
-import imgTesti4 from '../assets/images/testi4.png';
-import imgTesti5 from '../assets/images/testi5.png';
-import imgTesti6 from '../assets/images/testi6.png';
+import imgTesti1Webp from '../assets/images/testi1.webp';
+import imgTesti1Png from '../assets/images/testi1.png';
+import imgTesti2Webp from '../assets/images/testi2.webp';
+import imgTesti2Png from '../assets/images/testi2.png';
+import imgTesti3Webp from '../assets/images/testi3.webp';
+import imgTesti3Png from '../assets/images/testi3.png';
+import imgTesti4Webp from '../assets/images/testi4.webp';
+import imgTesti4Png from '../assets/images/testi4.png';
+import imgTesti5Webp from '../assets/images/testi5.webp';
+import imgTesti5Png from '../assets/images/testi5.png';
+import imgTesti6Webp from '../assets/images/testi6.webp';
+import imgTesti6Png from '../assets/images/testi6.png';
 
 interface TestimonialsSectionProps {
   onCheckoutClick?: () => void;
@@ -16,7 +22,9 @@ interface TestimonialsSectionProps {
 interface TestimonialItem {
   id: number;
   title: string;
-  image: string;
+  imageWebp: string;
+  imagePng: string;
+  webpLocal: string;
   localUrl: string;
   remoteUrl: string;
   context: string;
@@ -26,7 +34,9 @@ const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 1,
     title: 'Testimoni 1 - Kemudahan Workflow',
-    image: imgTesti1,
+    imageWebp: imgTesti1Webp,
+    imagePng: imgTesti1Png,
+    webpLocal: SMARTBOOK_IMAGES.testi1.webpLocal,
     localUrl: SMARTBOOK_IMAGES.testi1.local,
     remoteUrl: SMARTBOOK_IMAGES.testi1.url,
     context: '“Sebelumnya harus menyusun checklist dan draf pertanyaan sendiri dari nol. Sekarang punya starting point yang jauh lebih terstruktur.”'
@@ -34,7 +44,9 @@ const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 2,
     title: 'Testimoni 2 - Formulasi Temuan PLOR',
-    image: imgTesti2,
+    imageWebp: imgTesti2Webp,
+    imagePng: imgTesti2Png,
+    webpLocal: SMARTBOOK_IMAGES.testi2.webpLocal,
     localUrl: SMARTBOOK_IMAGES.testi2.local,
     remoteUrl: SMARTBOOK_IMAGES.testi2.url,
     context: '“Bantuan AI PLOR mempermudah perumusan temuan yang objektif sehingga auditee langsung paham tanpa ada debat kusir.”'
@@ -42,7 +54,9 @@ const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 3,
     title: 'Testimoni 3 - Efisiensi Waktu Persiapan',
-    image: imgTesti3,
+    imageWebp: imgTesti3Webp,
+    imagePng: imgTesti3Png,
+    webpLocal: SMARTBOOK_IMAGES.testi3.webpLocal,
     localUrl: SMARTBOOK_IMAGES.testi3.local,
     remoteUrl: SMARTBOOK_IMAGES.testi3.url,
     context: '“Waktu persiapan audit terpangkas drastis. Format worksheet Word dan Excel-nya sangat rapi dan langsung siap pakai.”'
@@ -50,7 +64,9 @@ const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 4,
     title: 'Testimoni 4 - Kejelasan Analisis CAPA',
-    image: imgTesti4,
+    imageWebp: imgTesti4Webp,
+    imagePng: imgTesti4Png,
+    webpLocal: SMARTBOOK_IMAGES.testi4.webpLocal,
     localUrl: SMARTBOOK_IMAGES.testi4.local,
     remoteUrl: SMARTBOOK_IMAGES.testi4.url,
     context: '“Fitur 5-Why Analysis sangat membantu mengarahkan auditee menemukan akar masalah riil, bukan sekadar menambal gejala permukaan.”'
@@ -58,7 +74,9 @@ const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 5,
     title: 'Testimoni 5 - Sangat Membantu Auditor Pemula',
-    image: imgTesti5,
+    imageWebp: imgTesti5Webp,
+    imagePng: imgTesti5Png,
+    webpLocal: SMARTBOOK_IMAGES.testi5.webpLocal,
     localUrl: SMARTBOOK_IMAGES.testi5.local,
     remoteUrl: SMARTBOOK_IMAGES.testi5.url,
     context: '“Sangat recommended bagi auditor internal maupun tim QA/HSE yang ingin punya standar alur kerja audit profesional.”'
@@ -66,7 +84,9 @@ const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 6,
     title: 'Testimoni 6 - Sistem Terintegrasi',
-    image: imgTesti6,
+    imageWebp: imgTesti6Webp,
+    imagePng: imgTesti6Png,
+    webpLocal: SMARTBOOK_IMAGES.testi6.webpLocal,
     localUrl: SMARTBOOK_IMAGES.testi6.local,
     remoteUrl: SMARTBOOK_IMAGES.testi6.url,
     context: '“Modul pembelajaran dan checklist-nya lengkap. Akses dashboard-nya cepat dan tanpa ribet instalasi aplikasi tambahan.”'
@@ -103,15 +123,21 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = () => {
               key={item.id}
               className="bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col justify-between"
             >
-              <div className="p-3 bg-slate-900/5 flex items-center justify-center border-b border-gray-100">
-                <img
-                  src={item.image}
-                  onError={(e) => handleImageFallback(e, item.localUrl, item.remoteUrl)}
-                  referrerPolicy="no-referrer"
-                  alt={item.title}
-                  className="w-full h-auto max-h-[340px] object-contain rounded-xl block shadow-xs"
-                  loading="lazy"
-                />
+              <div className="p-3 bg-slate-900/5 flex items-center justify-center border-b border-gray-100 min-h-[220px]">
+                <picture className="w-full flex justify-center">
+                  <source srcSet={item.imageWebp} type="image/webp" />
+                  <img
+                    src={item.imagePng}
+                    onError={(e) => handleImageFallback(e, item.webpLocal, item.localUrl, item.remoteUrl)}
+                    referrerPolicy="no-referrer"
+                    alt={item.title}
+                    width={400}
+                    height={500}
+                    className="w-full h-auto max-h-[340px] object-contain rounded-xl block shadow-xs"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </div>
 
               <div className="p-4 bg-slate-50/80 flex items-start gap-2.5">

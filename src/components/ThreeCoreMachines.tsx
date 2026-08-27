@@ -2,10 +2,14 @@ import React from 'react';
 import { Sparkles, CheckCircle2, ShoppingBag, ArrowRight, ShieldCheck, Compass, HelpCircle, FileCheck, CheckSquare, Zap, Crosshair } from 'lucide-react';
 import { CHECKOUT_URL, trackCheckoutClick } from '../constants';
 import { SMARTBOOK_IMAGES, handleImageFallback } from '../imageConstants';
-import imgChecklist from '../assets/images/Cek-List-Audit-dan-Simulasi.jpg';
-import imgIso19011 from '../assets/images/ISO-19011.jpg';
-import imgPlor from '../assets/images/Generator-Laporan-Temuan-PLOR.jpg';
-import imgCapa from '../assets/images/CAPA.jpg';
+import imgChecklistWebp from '../assets/images/Cek-List-Audit-dan-Simulasi.webp';
+import imgChecklistJpg from '../assets/images/Cek-List-Audit-dan-Simulasi.jpg';
+import imgIso19011Webp from '../assets/images/ISO-19011.webp';
+import imgIso19011Jpg from '../assets/images/ISO-19011.jpg';
+import imgPlorWebp from '../assets/images/Generator-Laporan-Temuan-PLOR.webp';
+import imgPlorJpg from '../assets/images/Generator-Laporan-Temuan-PLOR.jpg';
+import imgCapaWebp from '../assets/images/CAPA.webp';
+import imgCapaJpg from '../assets/images/CAPA.jpg';
 
 export const ThreeCoreMachines: React.FC = () => {
   const handleCtaClick = () => {
@@ -21,11 +25,15 @@ export const ThreeCoreMachines: React.FC = () => {
       color: 'from-blue-950 via-slate-900 to-indigo-950',
       accentBorder: 'border-blue-700/60',
       tagColor: 'bg-blue-500/20 text-blue-300 border-blue-600/40',
-      image: imgChecklist,
+      imageWebp: imgChecklistWebp,
+      imageJpg: imgChecklistJpg,
+      imageWebpLocal: SMARTBOOK_IMAGES.cekList.webpLocal,
       imageLocal: SMARTBOOK_IMAGES.cekList.local,
       imageUrl: SMARTBOOK_IMAGES.cekList.url,
       imageAlt: SMARTBOOK_IMAGES.cekList.alt,
-      subImage: imgIso19011,
+      subImageWebp: imgIso19011Webp,
+      subImageJpg: imgIso19011Jpg,
+      subImageWebpLocal: SMARTBOOK_IMAGES.iso19011.webpLocal,
       subImageLocal: SMARTBOOK_IMAGES.iso19011.local,
       subImageUrl: SMARTBOOK_IMAGES.iso19011.url,
       subImageAlt: SMARTBOOK_IMAGES.iso19011.alt,
@@ -44,7 +52,9 @@ export const ThreeCoreMachines: React.FC = () => {
       color: 'from-slate-900 via-slate-950 to-amber-950',
       accentBorder: 'border-amber-700/60',
       tagColor: 'bg-amber-500/20 text-amber-300 border-amber-600/40',
-      image: imgPlor,
+      imageWebp: imgPlorWebp,
+      imageJpg: imgPlorJpg,
+      imageWebpLocal: SMARTBOOK_IMAGES.plor.webpLocal,
       imageLocal: SMARTBOOK_IMAGES.plor.local,
       imageUrl: SMARTBOOK_IMAGES.plor.url,
       imageAlt: SMARTBOOK_IMAGES.plor.alt,
@@ -64,7 +74,9 @@ export const ThreeCoreMachines: React.FC = () => {
       color: 'from-slate-900 via-slate-950 to-emerald-950',
       accentBorder: 'border-emerald-700/60',
       tagColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-600/40',
-      image: imgCapa,
+      imageWebp: imgCapaWebp,
+      imageJpg: imgCapaJpg,
+      imageWebpLocal: SMARTBOOK_IMAGES.capa.webpLocal,
       imageLocal: SMARTBOOK_IMAGES.capa.local,
       imageUrl: SMARTBOOK_IMAGES.capa.url,
       imageAlt: SMARTBOOK_IMAGES.capa.alt,
@@ -148,15 +160,21 @@ export const ThreeCoreMachines: React.FC = () => {
                   </div>
 
                   {/* Screenshot Visual Asset Preview */}
-                  <div className="rounded-2xl overflow-hidden border border-white/10 bg-slate-950/80 shadow-md">
-                    <img 
-                      src={m.image} 
-                      onError={(e) => handleImageFallback(e, m.imageLocal, m.imageUrl)}
-                      referrerPolicy="no-referrer"
-                      alt={m.imageAlt}
-                      className="w-full h-auto max-h-48 object-cover block"
-                      loading="lazy"
-                    />
+                  <div className="rounded-2xl overflow-hidden border border-white/10 bg-slate-950/80 shadow-md aspect-16/9">
+                    <picture>
+                      <source srcSet={m.imageWebp} type="image/webp" />
+                      <img 
+                        src={m.imageJpg} 
+                        onError={(e) => handleImageFallback(e, m.imageWebpLocal, m.imageLocal, m.imageUrl)}
+                        referrerPolicy="no-referrer"
+                        alt={m.imageAlt}
+                        width={600}
+                        height={338}
+                        className="w-full h-auto max-h-48 object-cover block"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
                   </div>
                 </div>
 
@@ -186,17 +204,23 @@ export const ThreeCoreMachines: React.FC = () => {
                   </div>
 
                   {/* Sub-image for Mesin 1 (ISO 19011 Assistant) */}
-                  {m.subImage && (
+                  {m.subImageWebp && (
                     <div className="mt-4 pt-3 border-t border-white/10">
                       <div className="flex items-center gap-3 p-2 rounded-xl bg-slate-900/80 border border-teal-500/30">
-                        <img 
-                          src={m.subImage}
-                          onError={(e) => handleImageFallback(e, m.subImageLocal, m.subImageUrl)}
-                          referrerPolicy="no-referrer"
-                          alt={m.subImageAlt}
-                          className="w-16 h-12 rounded-lg object-cover border border-teal-500/40 shrink-0"
-                          loading="lazy"
-                        />
+                        <picture>
+                          <source srcSet={m.subImageWebp} type="image/webp" />
+                          <img 
+                            src={m.subImageJpg}
+                            onError={(e) => handleImageFallback(e, m.subImageWebpLocal, m.subImageLocal, m.subImageUrl)}
+                            referrerPolicy="no-referrer"
+                            alt={m.subImageAlt}
+                            width={64}
+                            height={48}
+                            className="w-16 h-12 rounded-lg object-cover border border-teal-500/40 shrink-0"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </picture>
                         <div className="text-left">
                           <span className="text-[10px] font-bold text-teal-400 uppercase tracking-wider block">Bonus Co-Pilot Asisten</span>
                           <span className="text-xs font-bold text-white">ISO 19011:2026 Audit Assistant</span>

@@ -1,7 +1,8 @@
 import React from 'react';
 import { Play, Sparkles, Terminal, CheckCircle2 } from 'lucide-react';
 import { SMARTBOOK_IMAGES, handleImageFallback } from '../imageConstants';
-import imgPlor from '../assets/images/Generator-Laporan-Temuan-PLOR.jpg';
+import imgPlorWebp from '../assets/images/Generator-Laporan-Temuan-PLOR.webp';
+import imgPlorJpg from '../assets/images/Generator-Laporan-Temuan-PLOR.jpg';
 
 export const ProductDemonstration: React.FC = () => {
   return (
@@ -105,15 +106,21 @@ export const ProductDemonstration: React.FC = () => {
             <span className="text-xs font-bold text-slate-400 block mb-2 uppercase tracking-wider">
               Tangkapan Layar Formulator Temuan & PLOR Engine:
             </span>
-            <div className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-lg">
-              <img
-                src={imgPlor}
-                referrerPolicy="no-referrer"
-                onError={(e) => handleImageFallback(e, SMARTBOOK_IMAGES.plor.local, SMARTBOOK_IMAGES.plor.url)}
-                alt="Screenshot Asli Generator Temuan PLOR SMART Audit SYSTEM"
-                className="w-full h-auto object-cover block"
-                loading="lazy"
-              />
+            <div className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-lg aspect-16/9 sm:aspect-16/9">
+              <picture>
+                <source srcSet={imgPlorWebp} type="image/webp" />
+                <img
+                  src={imgPlorJpg}
+                  referrerPolicy="no-referrer"
+                  onError={(e) => handleImageFallback(e, SMARTBOOK_IMAGES.plor.webpLocal, SMARTBOOK_IMAGES.plor.local, SMARTBOOK_IMAGES.plor.url)}
+                  alt="Screenshot Asli Generator Temuan PLOR SMART Audit SYSTEM"
+                  width={1200}
+                  height={675}
+                  className="w-full h-auto object-cover block"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
             </div>
           </div>
 

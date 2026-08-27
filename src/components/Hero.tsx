@@ -2,7 +2,8 @@ import React from 'react';
 import { ShoppingBag, ShieldCheck, MessageCircle, Sparkles, ArrowRight } from 'lucide-react';
 import { CHECKOUT_URL, getWhatsAppUrl, trackCheckoutClick, trackWhatsAppClick } from '../constants';
 import { SMARTBOOK_IMAGES, handleImageFallback } from '../imageConstants';
-import imgDashboard from '../assets/images/gambar-dashbord-SAS.jpg';
+import imgDashboardWebp from '../assets/images/gambar-dashbord-SAS.webp';
+import imgDashboardJpg from '../assets/images/gambar-dashbord-SAS.jpg';
 
 interface HeroProps {
   onCheckoutClick?: () => void;
@@ -79,16 +80,23 @@ export const Hero: React.FC<HeroProps> = () => {
                 </span>
               </div>
 
-              {/* Dashboard image display */}
-              <div className="relative bg-slate-950">
-                <img 
-                  src={imgDashboard} 
-                  referrerPolicy="no-referrer"
-                  onError={(e) => handleImageFallback(e, SMARTBOOK_IMAGES.dashboard.local, SMARTBOOK_IMAGES.dashboard.url)}
-                  alt="Screenshot ASLI Dashboard SMART Audit SYSTEM" 
-                  className="w-full h-auto object-cover block"
-                  loading="eager"
-                />
+              {/* Dashboard image display with high priority & zero CLS */}
+              <div className="relative bg-slate-950 aspect-16/9 sm:aspect-16/9 overflow-hidden">
+                <picture>
+                  <source srcSet={imgDashboardWebp} type="image/webp" />
+                  <img 
+                    src={imgDashboardJpg} 
+                    referrerPolicy="no-referrer"
+                    onError={(e) => handleImageFallback(e, SMARTBOOK_IMAGES.dashboard.webpLocal, SMARTBOOK_IMAGES.dashboard.local, SMARTBOOK_IMAGES.dashboard.url)}
+                    alt="Screenshot ASLI Dashboard SMART Audit SYSTEM" 
+                    width={1200}
+                    height={675}
+                    className="w-full h-auto object-cover block"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                  />
+                </picture>
               </div>
             </div>
           </div>

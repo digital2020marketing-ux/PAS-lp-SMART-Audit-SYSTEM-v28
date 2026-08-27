@@ -2,11 +2,16 @@ import React from 'react';
 import { ShoppingBag, ArrowRight, ShieldCheck, Zap, FileSpreadsheet, BookOpen, Gift, CheckCircle2, Sparkles, Headphones, Award } from 'lucide-react';
 import { CHECKOUT_URL, trackCheckoutClick } from '../constants';
 import { SMARTBOOK_IMAGES, handleImageFallback } from '../imageConstants';
-import img5AiTools from '../assets/images/5-AI-TOOLS-dan-SIMULASI.jpg';
-import imgWorksheet from '../assets/images/worksheet-dan-formulir-AMI.jpg';
-import img9Modul from '../assets/images/9-modul.jpg';
-import imgPodcast from '../assets/images/podcast-audio-ulasan-mendalam.jpg';
-import imgPrePostTest from '../assets/images/EVALUASI-PRE-TEST-DAN-POST-TEST.jpg';
+import img5AiToolsWebp from '../assets/images/5-AI-TOOLS-dan-SIMULASI.webp';
+import img5AiToolsJpg from '../assets/images/5-AI-TOOLS-dan-SIMULASI.jpg';
+import imgWorksheetWebp from '../assets/images/worksheet-dan-formulir-AMI.webp';
+import imgWorksheetJpg from '../assets/images/worksheet-dan-formulir-AMI.jpg';
+import img9ModulWebp from '../assets/images/9-modul.webp';
+import img9ModulJpg from '../assets/images/9-modul.jpg';
+import imgPodcastWebp from '../assets/images/podcast-audio-ulasan-mendalam.webp';
+import imgPodcastJpg from '../assets/images/podcast-audio-ulasan-mendalam.jpg';
+import imgPrePostTestWebp from '../assets/images/EVALUASI-PRE-TEST-DAN-POST-TEST.webp';
+import imgPrePostTestJpg from '../assets/images/EVALUASI-PRE-TEST-DAN-POST-TEST.jpg';
 
 export const ValueStack: React.FC = () => {
   const handleCtaClick = () => {
@@ -82,15 +87,21 @@ export const ValueStack: React.FC = () => {
           </div>
 
           {/* Core System Image Banner */}
-          <div className="mb-6 rounded-2xl overflow-hidden border border-blue-500/40 bg-slate-950 shadow-xl">
-            <img 
-              src={img5AiTools}
-              onError={(e) => handleImageFallback(e, SMARTBOOK_IMAGES.aiToolsSuite.local, SMARTBOOK_IMAGES.aiToolsSuite.url, SMARTBOOK_IMAGES.aiToolsSuite.urlAlt)}
-              referrerPolicy="no-referrer"
-              alt={SMARTBOOK_IMAGES.aiToolsSuite.alt}
-              className="w-full h-auto object-cover block"
-              loading="lazy"
-            />
+          <div className="mb-6 rounded-2xl overflow-hidden border border-blue-500/40 bg-slate-950 shadow-xl aspect-16/9">
+            <picture>
+              <source srcSet={img5AiToolsWebp} type="image/webp" />
+              <img 
+                src={img5AiToolsJpg}
+                onError={(e) => handleImageFallback(e, SMARTBOOK_IMAGES.aiToolsSuite.local, SMARTBOOK_IMAGES.aiToolsSuite.url, SMARTBOOK_IMAGES.aiToolsSuite.urlAlt)}
+                referrerPolicy="no-referrer"
+                alt={SMARTBOOK_IMAGES.aiToolsSuite.alt}
+                width={1200}
+                height={675}
+                className="w-full h-auto object-cover block"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
@@ -127,15 +138,21 @@ export const ValueStack: React.FC = () => {
               </div>
 
               {/* Worksheet Preview Image */}
-              <div className="mb-4 rounded-xl overflow-hidden border border-emerald-800/40 bg-slate-900 shadow-md">
-                <img 
-                  src={imgWorksheet}
-                  onError={(e) => handleImageFallback(e, SMARTBOOK_IMAGES.worksheet.local, SMARTBOOK_IMAGES.worksheet.url)}
-                  referrerPolicy="no-referrer"
-                  alt={SMARTBOOK_IMAGES.worksheet.alt}
-                  className="w-full h-auto max-h-48 object-cover block"
-                  loading="lazy"
-                />
+              <div className="mb-4 rounded-xl overflow-hidden border border-emerald-800/40 bg-slate-900 shadow-md aspect-16/9">
+                <picture>
+                  <source srcSet={imgWorksheetWebp} type="image/webp" />
+                  <img 
+                    src={imgWorksheetJpg}
+                    onError={(e) => handleImageFallback(e, SMARTBOOK_IMAGES.worksheet.webpLocal, SMARTBOOK_IMAGES.worksheet.local, SMARTBOOK_IMAGES.worksheet.url)}
+                    referrerPolicy="no-referrer"
+                    alt={SMARTBOOK_IMAGES.worksheet.alt}
+                    width={600}
+                    height={338}
+                    className="w-full h-auto max-h-48 object-cover block"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </div>
 
               <div className="space-y-2.5">
@@ -174,25 +191,37 @@ export const ValueStack: React.FC = () => {
               {/* 9 Modul and Pre/Post Test Visual Previews */}
               <div className="grid grid-cols-2 gap-2 mb-4">
                 <div className="rounded-xl overflow-hidden border border-indigo-800/40 bg-slate-900">
-                  <img 
-                    src={img9Modul}
-                    onError={(e) => handleImageFallback(e, SMARTBOOK_IMAGES.modul9.local, SMARTBOOK_IMAGES.modul9.url)}
-                    referrerPolicy="no-referrer"
-                    alt={SMARTBOOK_IMAGES.modul9.alt}
-                    className="w-full h-24 object-cover block"
-                    loading="lazy"
-                  />
+                  <picture>
+                    <source srcSet={img9ModulWebp} type="image/webp" />
+                    <img 
+                      src={img9ModulJpg}
+                      onError={(e) => handleImageFallback(e, SMARTBOOK_IMAGES.modul9.webpLocal, SMARTBOOK_IMAGES.modul9.local, SMARTBOOK_IMAGES.modul9.url)}
+                      referrerPolicy="no-referrer"
+                      alt={SMARTBOOK_IMAGES.modul9.alt}
+                      width={300}
+                      height={100}
+                      className="w-full h-24 object-cover block"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
                   <div className="p-1.5 text-center text-[10px] font-bold text-indigo-300 truncate">9 Modul Panduan</div>
                 </div>
                 <div className="rounded-xl overflow-hidden border border-amber-800/40 bg-slate-900">
-                  <img 
-                    src={imgPrePostTest}
-                    onError={(e) => handleImageFallback(e, SMARTBOOK_IMAGES.evaluasi.local, SMARTBOOK_IMAGES.evaluasi.url)}
-                    referrerPolicy="no-referrer"
-                    alt={SMARTBOOK_IMAGES.evaluasi.alt}
-                    className="w-full h-24 object-cover block"
-                    loading="lazy"
-                  />
+                  <picture>
+                    <source srcSet={imgPrePostTestWebp} type="image/webp" />
+                    <img 
+                      src={imgPrePostTestJpg}
+                      onError={(e) => handleImageFallback(e, SMARTBOOK_IMAGES.evaluasi.webpLocal, SMARTBOOK_IMAGES.evaluasi.local, SMARTBOOK_IMAGES.evaluasi.url)}
+                      referrerPolicy="no-referrer"
+                      alt={SMARTBOOK_IMAGES.evaluasi.alt}
+                      width={300}
+                      height={100}
+                      className="w-full h-24 object-cover block"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
                   <div className="p-1.5 text-center text-[10px] font-bold text-amber-300 truncate">Pre & Post Test</div>
                 </div>
               </div>
@@ -222,14 +251,20 @@ export const ValueStack: React.FC = () => {
               {/* Podcast Audio Visual Preview */}
               <div className="mb-3 rounded-xl overflow-hidden border border-amber-700/40 bg-slate-900 shadow-sm">
                 <div className="flex items-center gap-3 p-2">
-                  <img 
-                    src={imgPodcast}
-                    onError={(e) => handleImageFallback(e, SMARTBOOK_IMAGES.podcast.local, SMARTBOOK_IMAGES.podcast.url)}
-                    referrerPolicy="no-referrer"
-                    alt={SMARTBOOK_IMAGES.podcast.alt}
-                    className="w-20 h-14 rounded-lg object-cover border border-amber-600/30 shrink-0"
-                    loading="lazy"
-                  />
+                  <picture>
+                    <source srcSet={imgPodcastWebp} type="image/webp" />
+                    <img 
+                      src={imgPodcastJpg}
+                      onError={(e) => handleImageFallback(e, SMARTBOOK_IMAGES.podcast.webpLocal, SMARTBOOK_IMAGES.podcast.local, SMARTBOOK_IMAGES.podcast.url)}
+                      referrerPolicy="no-referrer"
+                      alt={SMARTBOOK_IMAGES.podcast.alt}
+                      width={80}
+                      height={56}
+                      className="w-20 h-14 rounded-lg object-cover border border-amber-600/30 shrink-0"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
                   <div className="text-left">
                     <div className="flex items-center gap-1.5 text-[10px] font-bold text-amber-400 uppercase">
                       <Headphones className="w-3 h-3" />
