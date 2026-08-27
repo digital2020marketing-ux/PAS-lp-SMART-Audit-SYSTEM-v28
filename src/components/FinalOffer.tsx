@@ -4,7 +4,7 @@ import { CHECKOUT_URL, getWhatsAppUrl, trackCheckoutClick, trackWhatsAppClick } 
 
 export const FinalOffer: React.FC = () => {
   const handleCheckoutClick = () => {
-    trackCheckoutClick('final_offer_checkout', 'Final Offer - Dapatkan Sekarang Rp347.000');
+    trackCheckoutClick('final_offer_checkout', 'Final Offer - Dapatkan Sekarang Rp197.000');
   };
 
   const handleAskClick = () => {
@@ -45,7 +45,7 @@ export const FinalOffer: React.FC = () => {
           </span>
 
           <div className="text-4xl sm:text-6xl font-black text-emerald-400 tracking-tight my-3">
-            Rp347.000
+            Rp197.000
           </div>
 
           <p className="text-xs sm:text-sm text-slate-300 mb-6 max-w-md mx-auto">
@@ -63,7 +63,7 @@ export const FinalOffer: React.FC = () => {
               className="w-full inline-flex items-center justify-center gap-2.5 px-8 py-4.5 bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-700 hover:to-rose-800 active:scale-[0.98] text-white rounded-2xl font-black text-base sm:text-lg transition-all shadow-xl shadow-red-600/40 hover:shadow-red-600/50 border border-red-500/40 cursor-pointer"
             >
               <ShoppingBag className="w-5 h-5 shrink-0" />
-              <span>DAPATKAN SEKARANG — Rp347.000</span>
+              <span>DAPATKAN SEKARANG — Rp197.000</span>
               <ArrowRight className="w-5 h-5 shrink-0" />
             </a>
 

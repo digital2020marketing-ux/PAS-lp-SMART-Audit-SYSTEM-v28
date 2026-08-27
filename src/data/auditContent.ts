@@ -180,7 +180,7 @@ export const FAQS: FaqItem[] = [
   },
   {
     question: 'Apakah ada biaya langganan bulanan atau tahunan?',
-    answer: 'Tidak ada biaya bulanan sama sekali. Penawaran Rp347.000 saat ini adalah sekali bayar untuk akses penuh seumur hidup (Lifetime Access), termasuk pembaruan materi dan instrumen kerja berkala.'
+    answer: 'Tidak ada biaya bulanan sama sekali. Penawaran Rp197.000 saat ini adalah sekali bayar untuk akses penuh seumur hidup (Lifetime Access), termasuk pembaruan materi dan instrumen kerja berkala.'
   },
   {
     question: 'Apakah 7 template dokumen Word dan Excel bisa diedit bebas?',

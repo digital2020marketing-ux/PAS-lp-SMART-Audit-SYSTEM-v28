@@ -4,7 +4,7 @@ import { CHECKOUT_URL, getWhatsAppUrl, trackCheckoutClick, trackWhatsAppClick } 
 
 export const GuaranteeSection: React.FC = () => {
   const handleCtaClick = () => {
-    trackCheckoutClick('guarantee_cta_btn', 'Guarantee Section - Dapatkan SMART Audit System Rp347.000');
+    trackCheckoutClick('guarantee_cta_btn', 'Guarantee Section - Dapatkan SMART Audit System Rp197.000');
   };
 
   const handleAskClick = () => {
@@ -70,7 +70,7 @@ export const GuaranteeSection: React.FC = () => {
                   onClick={handleCtaClick}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 active:scale-98 text-white font-black text-sm sm:text-base py-3.5 px-7 rounded-xl shadow-xl shadow-emerald-600/30 transition-all cursor-pointer"
                 >
-                  <span>DAPATKAN SEKARANG — Rp347.000</span>
+                  <span>DAPATKAN SEKARANG — Rp197.000</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
 

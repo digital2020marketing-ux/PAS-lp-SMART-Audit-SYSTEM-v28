@@ -84,7 +84,7 @@ export const PAYMENT_METHODS: PaymentMethodOption[] = [
 ];
 
 export const DEFAULT_PREFILLED_MESSAGE = 
-  'Halo Admin, saya ingin membeli SMART Audit SYSTEM seharga Rp347.000. Mohon info nomor rekening / cara pembayarannya untuk akses instan.';
+  'Halo Admin, saya ingin membeli SMART Audit SYSTEM seharga Rp197.000. Mohon info nomor rekening / cara pembayarannya untuk akses instan.';
 
 export const DEFAULT_QUESTION_MESSAGE = 
   'Assalamualaikum Admin Smart Audit System , saya,............. mau tanya tentang ............';
@@ -148,7 +148,7 @@ export function trackCheckoutClick(position: string = 'general', label?: string)
           content_type: 'product',
           position: position,
           label: label || 'Checkout Direct Link',
-          value: 347000,
+          value: 197000,
           currency: 'IDR',
         },
         { eventID: eventId }
@@ -162,7 +162,7 @@ export function trackCheckoutClick(position: string = 'general', label?: string)
       content_type: 'product',
       position,
       label: label || 'Checkout Direct Link',
-      value: 347000,
+      value: 197000,
       currency: 'IDR',
     });
   } catch (err) {
@@ -184,7 +184,7 @@ export function trackWhatsAppClick(position: string = 'general', label?: string)
           content_category: 'Customer Support / Lead',
           position: position,
           label: label || 'WA Chat',
-          value: 347000,
+          value: 197000,
           currency: 'IDR',
         },
         { eventID: eventId }
@@ -198,7 +198,7 @@ export function trackWhatsAppClick(position: string = 'general', label?: string)
           content_ids: ['smart-audit-system'],
           content_type: 'product',
           position: position,
-          value: 347000,
+          value: 197000,
           currency: 'IDR',
         },
         { eventID: `${eventId}_lead` }
@@ -222,7 +222,7 @@ export function trackWhatsAppClick(position: string = 'general', label?: string)
       content_category: 'Customer Support / Lead',
       position,
       label: label || 'WA Chat',
-      value: 347000,
+      value: 197000,
       currency: 'IDR',
     });
 
@@ -231,7 +231,7 @@ export function trackWhatsAppClick(position: string = 'general', label?: string)
       content_ids: ['smart-audit-system'],
       content_type: 'product',
       position,
-      value: 347000,
+      value: 197000,
       currency: 'IDR',
     });
   } catch (err) {

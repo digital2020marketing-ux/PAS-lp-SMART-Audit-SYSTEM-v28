@@ -59,7 +59,7 @@ export default function App() {
         {/* SECTION 9 — VALUE STACK (4-LEVEL COMPONENT HIERARCHY) */}
         <ValueStack />
 
-        {/* SECTION 10 — THE OFFER & PRICING BOX (Rp347.000) */}
+        {/* SECTION 10 — THE OFFER & PRICING BOX (Rp197.000) */}
         <PricingOffer onCheckoutClick={handleCheckoutScroll} />
 
         {/* SECTION 11 — RISK REVERSAL (GARANSI UANG KEMBALI) */}

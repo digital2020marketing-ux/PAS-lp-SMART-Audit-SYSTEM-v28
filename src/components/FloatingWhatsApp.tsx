@@ -18,7 +18,7 @@ export const FloatingWhatsApp: React.FC = () => {
   };
 
   const handleStickyCheckoutClick = () => {
-    trackCheckoutClick('sticky_mobile_checkout', 'Sticky Mobile Bar - Dapatkan Rp347.000');
+    trackCheckoutClick('sticky_mobile_checkout', 'Sticky Mobile Bar - Dapatkan Rp197.000');
   };
 
   const handleStickyAskClick = () => {
@@ -63,7 +63,7 @@ export const FloatingWhatsApp: React.FC = () => {
           className="flex-1 bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-700 active:scale-95 text-white font-black text-xs py-2.5 px-3 rounded-xl shadow-lg shadow-red-600/30 border border-red-500/40 flex items-center justify-center gap-1.5 text-center truncate cursor-pointer"
         >
           <ShoppingBag className="w-4 h-4 shrink-0" />
-          <span className="truncate">DAPATKAN SEKARANG (RP347.000)</span>
+          <span className="truncate">DAPATKAN SEKARANG (RP197.000)</span>
         </a>
       </div>
     </>

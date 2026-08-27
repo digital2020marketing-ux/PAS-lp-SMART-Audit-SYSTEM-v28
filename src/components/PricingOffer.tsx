@@ -24,7 +24,7 @@ interface PricingOfferProps {
 
 export const PricingOffer: React.FC<PricingOfferProps> = () => {
   const handleOfferBuyClick = () => {
-    trackCheckoutClick('offer_buy', 'Pricing Box - Beli SMART Audit System Rp347.000');
+    trackCheckoutClick('offer_buy', 'Pricing Box - Beli SMART Audit System Rp197.000');
   };
 
   const handleOfferAskClick = () => {
@@ -83,7 +83,7 @@ export const PricingOffer: React.FC<PricingOfferProps> = () => {
                 Investasi Sekali Bayar
               </span>
               <div className="text-4xl sm:text-5xl font-black text-emerald-600 tracking-tight">
-                Rp347.000
+                Rp197.000
               </div>
               <div className="inline-block bg-emerald-50 border border-emerald-300 text-emerald-900 font-bold mt-2 text-xs py-1 px-4 rounded-full shadow-xs">
                 Akses Penuh Seumur Hidup • Bebas Update Berkala
@@ -128,7 +128,7 @@ export const PricingOffer: React.FC<PricingOfferProps> = () => {
               >
                 <span className="flex items-center justify-center gap-2">
                   <ShoppingBag className="w-5 h-5 shrink-0" />
-                  <span>DAPATKAN SMART AUDIT SYSTEM — Rp347.000</span>
+                  <span>DAPATKAN SMART AUDIT SYSTEM — Rp197.000</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />
                 </span>
               </a>

@@ -95,7 +95,7 @@ const TESTIMONIALS: TestimonialItem[] = [
 
 export const TestimonialsSection: React.FC<TestimonialsSectionProps> = () => {
   const handleCtaClick = () => {
-    trackCheckoutClick('social_proof_buy', 'Social Proof - Dapatkan SMART Audit System Rp347.000');
+    trackCheckoutClick('social_proof_buy', 'Social Proof - Dapatkan SMART Audit System Rp197.000');
   };
 
   return (
@@ -161,7 +161,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = () => {
             className="w-full inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-700 hover:to-rose-800 active:scale-[0.98] text-white rounded-2xl font-black text-sm sm:text-base transition-all shadow-xl shadow-red-600/30 hover:shadow-red-600/40 border border-red-500/40 cursor-pointer"
           >
             <ShoppingBag className="w-5 h-5 shrink-0" />
-            <span>DAPATKAN SMART AUDIT SYSTEM — Rp347.000</span>
+            <span>DAPATKAN SMART AUDIT SYSTEM — Rp197.000</span>
             <ArrowRight className="w-4 h-4 hidden sm:inline shrink-0" />
           </a>
           <p className="text-xs text-gray-500 font-medium">

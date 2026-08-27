@@ -19,7 +19,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
   }, []);
 
   const handleNavCtaClick = () => {
-    trackCheckoutClick('nav_cta', 'Navbar - Dapatkan SMART Audit System Rp347.000');
+    trackCheckoutClick('nav_cta', 'Navbar - Dapatkan SMART Audit System Rp197.000');
   };
 
   return (
@@ -72,7 +72,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
               className="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-700 hover:to-rose-800 active:scale-95 text-white px-4 md:px-5 py-2.5 rounded-full font-black text-xs md:text-sm transition-all shadow-md shadow-red-600/30 cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4" />
-              <span>DAPATKAN AKSES — Rp347.000</span>
+              <span>DAPATKAN AKSES — Rp197.000</span>
             </a>
 
             {/* Mobile hamburger */}
@@ -150,7 +150,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
                 className="w-full text-center flex items-center justify-center gap-2 bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-700 text-white py-3 rounded-xl font-bold text-sm shadow-md"
               >
                 <ShoppingBag className="w-4 h-4" />
-                <span>DAPATKAN AKSES — Rp347.000</span>
+                <span>DAPATKAN AKSES — Rp197.000</span>
               </a>
               <a
                 href={getWhatsAppUrl('nav_mobile_ask')}
